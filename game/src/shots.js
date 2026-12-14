@@ -1,0 +1,7 @@
+import {createWorld,say} from './world.js';
+export function shotWorld(kind,seed){let w=createWorld(seed);w.mode='playing';w.clock=kind==='play'?7.3:kind==='shop'?11.6:kind==='end'?19.5:9.2;w.money=kind==='cover'?126:kind==='shop'?84:kind==='end'?194:65;w.catches=[{species:'Copper Bream',weight:1.2,length:34,value:11},{species:'Glassfin',weight:.8,length:25,value:6}];w.sold=36;w.dayValue=kind==='shop'?128:kind==='end'?244:72;w.spot=kind==='play'?1:0;w.gear=kind==='shop'?1:0;w.owned=kind==='shop'?[0,1]:[0];w.goal=kind==='end'?75:105;w.castTarget={x:820,y:432};w.bobber={x:820,y:432};w.random=()=>.32;
+if(kind==='cover'){w.phase='reel';w.hooked=true;w.fish={species:'Reed Pike',weight:2.4,length:71,value:36,color:'#a9b66f'};w.fishX=826;w.fishY=526;w.tension=.71;w.reelProgress=.63;w.fight=1.3;w.log=['Reed Pike · 71 cm · 2.4 kg · 36 crowns','Copper Bream · 34 cm · 1.2 kg · 11 crowns','Yesterday’s seam is holding.'];}
+if(kind==='play'){w.phase='bite';w.hookWindow=.9;w.bobber.y=446;w.log=['FLOAT DOWN! Set the hook now.','Bluecut · 8 m · moonwater seam','Moonperch follow the evening shade.']}
+if(kind==='shop'){w.shop=true;w.phase='idle';w.log=['Day value · 128 crowns','Split-cane rod fitted · cast range improved','Copper Bream · 34 cm · 1.2 kg · 11 crowns'];}
+if(kind==='end'){w.mode='end';w.phase='idle';w.best={species:'Reed Pike',weight:2.4,length:71,value:36};w.dayValue=244;w.log=['Quota reached · 244 / 75 crowns','Best catch · Reed Pike · 2.4 kg','Day 1 ledger closed'];}
+return w}
